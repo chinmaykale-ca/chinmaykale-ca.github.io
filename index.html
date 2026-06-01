@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CA Chinmay Kale | Chartered Accountant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111111;
+    --card: #181818;
+    --amber: #F59E0B;
+    --amber-light: #FCD34D;
+    --amber-dim: #92600A;
+    --white: #F5F0E8;
+    --muted: #888880;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--amber);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--amber);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.18s ease, width 0.2s, height 0.2s;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--amber); color: var(--black);
+    padding: 0.55rem 1.4rem;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  /* ── HAMBURGER ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 75% 50%, rgba(245,158,11,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(245,158,11,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(var(--amber) 1px, transparent 1px),
+      linear-gradient(90deg, var(--amber) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--amber);
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    color: var(--white);
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--amber);
+    display: block;
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    margin-top: 3rem;
+    display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center;
+  }
+  .btn-primary {
+    background: var(--amber); color: var(--black);
+    padding: 0.9rem 2.2rem;
+    font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--white);
+    padding: 0.9rem 2.2rem;
+    font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+  .hero-stats {
+    margin-top: 4rem;
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--amber); }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1; letter-spacing: 0.03em;
+    margin-bottom: 0.6rem;
+  }
+  .section-lead {
+    color: var(--muted); font-size: 1rem; max-width: 560px;
+    line-height: 1.7; margin-bottom: 3.5rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 0 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--deep); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.8rem;
+    color: var(--muted); font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    position: relative; overflow: hidden;
+  }
+  .about-img-placeholder::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--amber);
+  }
+  .about-img-icon { font-size: 3rem; opacity: 0.2; }
+  .about-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--amber); color: var(--black);
+    padding: 1.2rem 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.08em;
+    text-align: center; line-height: 1.2;
+  }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--white); font-weight: 500; }
+  .qual-list { list-style: none; margin: 2rem 0; }
+  .qual-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem; color: var(--muted);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .qual-list li::before { content: '◆'; color: var(--amber); font-size: 0.5rem; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--black); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--card); }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--amber);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: var(--border);
+    line-height: 1; margin-bottom: 1rem;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(245,158,11,0.15); }
+  .service-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .service-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+  .service-tags { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: 1px solid var(--border); color: var(--muted);
+    padding: 0.3rem 0.7rem;
+  }
+
+  /* ── SEMINARS ── */
+  #seminars { background: var(--deep); }
+  .seminars-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .seminar-row {
+    background: var(--deep);
+    padding: 2rem 2.5rem;
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 2rem; align-items: center;
+    transition: background 0.25s;
+  }
+  .seminar-row:hover { background: var(--card); }
+  .seminar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--amber-dim);
+    width: 2.5rem;
+  }
+  .seminar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .seminar-meta { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; }
+  .seminar-badge {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    background: rgba(245,158,11,0.1); color: var(--amber);
+    border: 1px solid rgba(245,158,11,0.25);
+    padding: 0.35rem 0.9rem; white-space: nowrap;
+  }
+  .seminar-badge.upcoming { background: rgba(245,158,11,0.2); }
+
+  /* ── BLOG ── */
+  #blog { background: var(--black); }
+  .blog-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .blog-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.25s, transform 0.2s;
+    position: relative;
+  }
+  .blog-card:hover { border-color: var(--amber); transform: translateY(-3px); }
+  .blog-cat {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1rem;
+  }
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; line-height: 1.4;
+    color: var(--white); margin-bottom: 0.8rem;
+  }
+  .blog-excerpt { color: var(--muted); font-size: 0.85rem; line-height: 1.7; }
+  .blog-footer {
+    margin-top: 1.5rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .blog-date { font-size: 0.75rem; color: var(--muted); }
+  .blog-link {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--amber); text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .blog-link:hover { text-decoration: underline; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--deep); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 2.5rem; height: 2.5rem;
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem;
+  }
+  .contact-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--amber); }
+  .contact-val { font-size: 0.9rem; color: var(--white); margin-top: 0.2rem; }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.7rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--white); padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--amber); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit {
+    width: 100%; background: var(--amber); color: var(--black);
+    border: none; padding: 1rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; color: var(--white); letter-spacing: 0.1em;
+  }
+  .footer-logo span { color: var(--amber); }
+  .footer-note { font-size: 0.75rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.75rem; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.1em; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--amber); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    #home, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-badge { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+    .seminar-row { grid-template-columns: auto 1fr; }
+    .seminar-badge { display: none; }
+    .divider { margin: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">CA <span>Chinmay</span> Kale</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#seminars">Seminars</a></li>
+    <li><a href="#blog">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enquire Now</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Chartered Accountant &amp; Financial Advisor</div>
+    <h1>CA<br><em>Chinmay</em><br>Kale</h1>
+    <p class="hero-sub">Tax strategy, audit excellence, and financial education — delivered with precision and clarity for businesses, individuals, and corporates across India.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-ghost">Book a Consultation</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years of Practice</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Clients Served</div>
+      </div>
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Seminars Conducted</div>
+      </div>
+      <div>
+        <div class="stat-num">M/s DNJ</div>
+        <div class="stat-label">D N Joshi &amp; Co., CA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-up">
+        <div class="about-img-placeholder">
+          <div class="about-img-icon">👤</div>
+          <span>Your Photo Here</span>
+        </div>
+        <div class="about-badge">CA<br>Partner<br>D N Joshi &amp; Co.</div>
+      </div>
+      <div class="about-text fade-up">
+        <div class="section-tag">About Me</div>
+        <h2>Precision.<br>Integrity.<br>Clarity.</h2>
+        <p>I am <strong>CA Chinmay Kale</strong>, a Partner at <strong>M/s D N Joshi &amp; Co., Chartered Accountants</strong>. With deep engagement in Indian tax law, audit practice, and financial education, I work at the intersection of compliance and strategy.</p>
+        <p>My practice spans <strong>tax audits, statutory bank branch audits, corporate compliance, and client advisory</strong> — with a strong focus on making complex regulatory frameworks accessible and actionable for my clients.</p>
+        <p>I also partner with <strong>Axis Max Life Insurance</strong> to provide life insurance solutions that align with my clients' broader financial plans.</p>
+        <ul class="qual-list">
+          <li>Fellow / Associate, Institute of Chartered Accountants of India (ICAI)</li>
+          <li>Partner, M/s D N Joshi &amp; Co., Chartered Accountants</li>
+          <li>Axis Max Life Insurance — Authorised Partner</li>
+          <li>Specialist — ITA 1961 &amp; ITA 2025 Tax Advisory</li>
+          <li>Regular Seminar &amp; Webinar Speaker on Tax &amp; Finance</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:1rem;">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag fade-up">What I Do</div>
+    <h2 class="fade-up">Services</h2>
+    <p class="section-lead fade-up">Comprehensive financial and compliance services tailored to businesses, individuals, and corporates.</p>
+    <div class="services-grid fade-up">
+
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">📋</div>
+        <div class="service-title">Tax Audit &amp; Compliance</div>
+        <div class="service-desc">End-to-end Section 44AB tax audits, Form 3CA/3CB/3CD preparation, and comprehensive compliance review for businesses and professionals.</div>
+        <div class="service-tags">
+          <span class="tag">Sec 44AB</span>
+          <span class="tag">Form 3CD</span>
+          <span class="tag">ITA 1961</span>
+          <span class="tag">ITA 2025</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon">🏦</div>
+        <div class="service-title">Statutory Bank Branch Audit</div>
+        <div class="service-desc">PSU bank branch statutory audits under ICAI Guidance Note 2026 Edition and RBI Master Directions, including gold loan and lending audits.</div>
+        <div class="service-tags">
+          <span class="tag">PSU Banks</span>
+          <span class="tag">RBI Directions</span>
+          <span class="tag">ICAI GN 2026</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">🏢</div>
+        <div class="service-title">Corporate Compliance &amp; Advisory</div>
+        <div class="service-desc">GST/TDS review, vouching, accounting verification, monthly MIS presentations, and ongoing retainer-based compliance management for corporates.</div>
+        <div class="service-tags">
+          <span class="tag">GST</span>
+          <span class="tag">TDS</span>
+          <span class="tag">MIS</span>
+          <span class="tag">Advisory</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon">📊</div>
+        <div class="service-title">Income Tax Planning &amp; ITR Filing</div>
+        <div class="service-desc">Strategic income tax planning for individuals, HUFs, and businesses. ITR filing across all forms, with deep expertise in new vs. old regime decisions.</div>
+        <div class="service-tags">
+          <span class="tag">ITR Filing</span>
+          <span class="tag">Tax Planning</span>
+          <span class="tag">NRI Tax</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon">🛡️</div>
+        <div class="service-title">Insurance &amp; Financial Planning</div>
+        <div class="service-desc">Personalised life insurance solutions via Axis Max Life Insurance — Term Plans, Money Back &amp; Savings Plans — aligned with your tax and financial goals.</div>
+        <div class="service-tags">
+          <span class="tag">Term Insurance</span>
+          <span class="tag">Savings Plans</span>
+          <span class="tag">Sec 80C</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-icon">🎓</div>
+        <div class="service-title">Financial Education &amp; Training</div>
+        <div class="service-desc">Webinars and seminars for corporate employees, general audiences, and professional peers covering income tax, investments, labour codes, and more.</div>
+        <div class="service-tags">
+          <span class="tag">Webinars</span>
+          <span class="tag">Seminars</span>
+          <span class="tag">Employee Training</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SEMINARS -->
+<section id="seminars">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Knowledge &amp; Education</div>
+    <h2 class="fade-up">Seminars &amp;<br>Webinars</h2>
+    <p class="section-lead fade-up">Empowering employees, businesses, and the public through structured financial and tax education.</p>
+    <div class="seminars-list fade-up">
+
+      <div class="seminar-row">
+        <div class="seminar-num">01</div>
+        <div>
+          <div class="seminar-title">ITR Filing &amp; Compliance for Employees</div>
+          <div class="seminar-meta">Income Tax · Corporate Webinar · FY 2025-26</div>
+        </div>
+        <span class="seminar-badge upcoming">Available</span>
+      </div>
+
+      <div class="seminar-row">
+        <div class="seminar-num">02</div>
+        <div>
+          <div class="seminar-title">Tax Saving Investment Strategies FY 2026-27</div>
+          <div class="seminar-meta">Tax Planning · Investments · 34 Slides</div>
+        </div>
+        <span class="seminar-badge">Delivered</span>
+      </div>
+
+      <div class="seminar-row">
+        <div class="seminar-num">03</div>
+        <div>
+          <div class="seminar-title">Budget 2026 — Key Income Tax Changes</div>
+          <div class="seminar-meta">Budget Analysis · Corporate Audience</div>
+        </div>
+        <span class="seminar-badge">Delivered</span>
+      </div>
+
+      <div class="seminar-row">
+        <div class="seminar-num">04</div>
+        <div>
+          <div class="seminar-title">Mutual Funds &amp; Wealth Creation</div>
+          <div class="seminar-meta">Investments · Financial Literacy · General Public</div>
+        </div>
+        <span class="seminar-badge">Delivered</span>
+      </div>
+
+      <div class="seminar-row">
+        <div class="seminar-num">05</div>
+        <div>
+          <div class="seminar-title">Labour Codes 2025 — Impact for Employers &amp; Workers</div>
+          <div class="seminar-meta">Labour Law · Corporate &amp; Factory Workers</div>
+        </div>
+        <span class="seminar-badge">Delivered</span>
+      </div>
+
+      <div class="seminar-row">
+        <div class="seminar-num">06</div>
+        <div>
+          <div class="seminar-title">NRI &amp; Foreign Income Taxation</div>
+          <div class="seminar-meta">Residential Status · NRI Tax Rules · Returning Employees</div>
+        </div>
+        <span class="seminar-badge upcoming">Available</span>
+      </div>
+
+      <div class="seminar-row">
+        <div class="seminar-num">07</div>
+        <div>
+          <div class="seminar-title">Tax Planning for Traders &amp; Investors</div>
+          <div class="seminar-meta">Capital Gains · F&amp;O · Portfolio Structuring</div>
+        </div>
+        <span class="seminar-badge upcoming">Available</span>
+      </div>
+
+    </div>
+    <div style="margin-top: 2.5rem;">
+      <a href="#contact" class="btn-ghost">Invite Me to Speak →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Insights &amp; Articles</div>
+    <h2 class="fade-up">Tax &amp; Finance<br>Insights</h2>
+    <p class="section-lead fade-up">Practical articles on Indian income tax, compliance, investments, and regulatory updates.</p>
+    <div class="blog-grid fade-up">
+
+      <div class="blog-card">
+        <div class="blog-cat">Income Tax</div>
+        <div class="blog-title">New Tax Regime vs. Old Regime: Which Should You Choose in FY 2026-27?</div>
+        <div class="blog-excerpt">A structured comparison of slabs, deductions, and break-even points to help salaried employees and business owners make the right choice.</div>
+        <div class="blog-footer">
+          <span class="blog-date">Coming Soon</span>
+          <a href="#" class="blog-link">Read →</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-cat">Budget 2026</div>
+        <div class="blog-title">Budget 2026 — Top 10 Income Tax Changes You Must Know</div>
+        <div class="blog-excerpt">From revised slabs to updated TDS thresholds and Section 87A rebate changes — a quick guide to what's changed and what it means for you.</div>
+        <div class="blog-footer">
+          <span class="blog-date">Coming Soon</span>
+          <a href="#" class="blog-link">Read →</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-cat">Compliance</div>
+        <div class="blog-title">TDS on Rent: Section 194IB Obligations for Residential Tenants</div>
+        <div class="blog-excerpt">Are you paying rent above ₹50,000/month? Here's what you need to know about your TDS deduction and deposit obligations under Section 194IB.</div>
+        <div class="blog-footer">
+          <span class="blog-date">Coming Soon</span>
+          <a href="#" class="blog-link">Read →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Let's Connect</div>
+    <h2 class="fade-up">Get In Touch</h2>
+    <p class="section-lead fade-up">Have a tax query, need audit services, or want to invite me to speak? Reach out and I'll respond promptly.</p>
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <h3>M/s D N Joshi &amp; Co.,<br>Chartered Accountants</h3>
+        <p>Partner — CA Chinmay Kale<br>Available for tax advisory, audit engagements, corporate compliance retainers, and seminar bookings.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Office Address</div>
+            <div class="contact-val">Your Office Address,<br>City, State — PIN Code</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone / WhatsApp</div>
+            <div class="contact-val">+91 XXXXX XXXXX</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">chinmay@dnjoshi.in</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Office Hours</div>
+            <div class="contact-val">Mon–Sat: 10:00 AM – 7:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>I'm enquiring about</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Tax Audit &amp; Compliance</option>
+            <option>Income Tax Planning &amp; ITR Filing</option>
+            <option>Statutory Bank Branch Audit</option>
+            <option>Corporate Compliance Retainer</option>
+            <option>Insurance &amp; Financial Planning</option>
+            <option>Seminar / Webinar Booking</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Briefly describe your requirement or query..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleSubmit(this)">Send Enquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CA <span>Chinmay</span> Kale</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#seminars">Seminars</a>
+    <a href="#blog">Insights</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-note">© 2026 CA Chinmay Kale · M/s D N Joshi &amp; Co., Chartered Accountants</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button, .service-card, .seminar-row, .blog-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Stagger service cards
+  document.querySelectorAll('.service-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.07}s`;
+    el.classList.add('fade-up');
+    observer.observe(el);
+  });
+
+  // Form submit
+  function handleSubmit(btn) {
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Enquiry Sent!';
+      btn.style.background = '#22c55e';
+    }, 1200);
+  }
+
+  // Hamburger menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    alert('Mobile menu — you can expand this once you deploy!');
+  });
+</script>
+</body>
+</html>
